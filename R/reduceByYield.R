@@ -13,7 +13,11 @@
             else
                value
         }
-        result <- bpiterate(ITER, FUN=MAP, REDUCE=REDUCE, ...)
+        result <- if (missing(init)) {
+            bpiterate(ITER, FUN=MAP, REDUCE=REDUCE, ...)
+        } else {
+            bpiterate(ITER, FUN=MAP, REDUCE=REDUCE, init=init, ...)
+        }
     } else {
         result <- if (missing(init)) {
             data <- YIELD(X, ...)
